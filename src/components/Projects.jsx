@@ -21,11 +21,19 @@ const Projects = ({ colorIndex, heroColors, darkMode }) => {
         {
             title: "Employee Management System",
             description:
-                "An employee management application for managing employee information.",
-            technologies: ["React JS"],
-            status: "Coming Soon",
+                "A full-stack employee management application for managing employee information with RESTful CRUD APIs, search, pagination, and a responsive user interface.",
+            technologies: [
+                "React JS",
+                "Tailwind CSS",
+                "Java",
+                "Spring Boot",
+                "JPA/Hibernate",
+                "MySQL",
+                "Axios",
+            ],
+            status: "Completed",
             image: "/projects/employee.png",
-            link: "#",
+            link: "https://employee-management-frontend-azure-ten.vercel.app/#dashboard",
         },
 
         {
@@ -48,6 +56,7 @@ const Projects = ({ colorIndex, heroColors, darkMode }) => {
             link: "https://play-rock-paper-scissor-game123noor.netlify.app/",
         },
     ];
+
     return (
         <section
             id="projects"
@@ -78,7 +87,6 @@ const Projects = ({ colorIndex, heroColors, darkMode }) => {
 
             </div>
 
-
             {/* Project Cards */}
             <div className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
@@ -86,31 +94,25 @@ const Projects = ({ colorIndex, heroColors, darkMode }) => {
 
                     <motion.div
                         key={index}
-
                         initial={{
                             opacity: 0,
-                            y: 60
+                            y: 60,
                         }}
-
                         whileInView={{
                             opacity: 1,
-                            y: 0
+                            y: 0,
                         }}
-
                         transition={{
                             duration: 0.6,
-                            delay: index * 0.1
+                            delay: index * 0.1,
                         }}
-
                         viewport={{
-                            once: true
+                            once: true,
                         }}
-
                         whileHover={{
                             y: -10,
-                            scale: 1.02
+                            scale: 1.02,
                         }}
-
                         className={`h-full rounded-2xl overflow-hidden border ${theme.border
                             } shadow-lg transition flex flex-col ${darkMode
                                 ? "bg-gray-800"
@@ -130,16 +132,15 @@ const Projects = ({ colorIndex, heroColors, darkMode }) => {
 
                         </div>
 
-
                         {/* Project Content */}
                         <div className="p-6 flex flex-col flex-1">
+
                             {/* Project Title */}
                             <h3
                                 className={`text-2xl font-bold ${theme.text}`}
                             >
                                 {project.title}
                             </h3>
-
 
                             {/* Description */}
                             <p
@@ -150,7 +151,6 @@ const Projects = ({ colorIndex, heroColors, darkMode }) => {
                             >
                                 {project.description}
                             </p>
-
 
                             {/* Technologies */}
                             <div className="flex flex-wrap gap-2 mt-5">
@@ -171,7 +171,6 @@ const Projects = ({ colorIndex, heroColors, darkMode }) => {
 
                             </div>
 
-
                             {/* View Project Button */}
                             <div className="mt-6">
 
@@ -179,6 +178,8 @@ const Projects = ({ colorIndex, heroColors, darkMode }) => {
 
                                     <motion.a
                                         href={project.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
                                         className={`inline-block px-6 py-3 rounded-lg ${theme.bg
